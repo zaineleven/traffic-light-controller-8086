@@ -1,0 +1,32 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# Logs and environment files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+.env
+.env.*
+
+# OS and editor files
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Agent and tool scratch folders
+.agent/
+.gemini/
