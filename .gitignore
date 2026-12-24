@@ -3,6 +3,11 @@ node_modules/
 dist/
 dist-ssr/
 .vite/
+build/
+bin/
+*.exe
+*.obj
+*.o
 
 # Logs and environment files
 logs/
@@ -19,8 +24,8 @@ pnpm-debug.log*
 Thumbs.db
 .DS_Store
 .idea/
-.vscode/*
-!.vscode/extensions.json
+.vscode/
+.vs/
 *.suo
 *.ntvs*
 *.njsproj
