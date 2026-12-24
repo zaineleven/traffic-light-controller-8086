@@ -23,7 +23,9 @@ const KEY_TO_CMD: Record<string, LocalCommand> = {
 export default function App() {
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
   const sendCommand = useIntersectionStore((s) => s.sendCommand);
-  const linkSource = useIntersectionStore((s) => s.linkSource);
+  const syncFromBackend = useIntersectionStore((s) => s.syncFromBackend);
+  const backendConnected = useIntersectionStore((s) => s.backendConnected);
+  const inlineAssemblyActive = useIntersectionStore((s) => s.inlineAssemblyActive);
 
   useEffect(() => {
     const host = canvasHostRef.current;
@@ -37,6 +39,15 @@ export default function App() {
     };
   }, []);
 
+  // Poll C++ REST API every 500ms for real-time state synchronization
+  useEffect(() => {
+    void syncFromBackend();
+    const id = window.setInterval(() => {
+      void syncFromBackend();
+    }, 500);
+    return () => window.clearInterval(id);
+  }, [syncFromBackend]);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
@@ -49,7 +60,7 @@ export default function App() {
       if (!cmd) return;
 
       e.preventDefault();
-      sendCommand(cmd);
+      void sendCommand(cmd);
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -72,7 +83,7 @@ export default function App() {
                 Live Intersection
               </h1>
               <p className="text-xs text-[#9ca3af] mt-0.5">
-                8086 Assembly Traffic Light Controller · Interactive Town Market Simulation
+                8086 Assembly · C++ REST Backend (Inline Assembly) · Interactive Dashboard
               </p>
             </div>
           </div>
@@ -80,12 +91,21 @@ export default function App() {
           <div className="flex items-center gap-2 text-xs font-mono">
             <span
               className={`px-2.5 py-1 rounded border font-semibold ${
-                linkSource === 'simulated'
-                  ? 'bg-[#f5b800]/15 border-[#f5b800]/50 text-[#f5b800]'
-                  : 'bg-[#22c55e]/15 border-[#22c55e]/50 text-[#4ade80]'
+                inlineAssemblyActive
+                  ? 'bg-[#38bdf8]/15 border-[#38bdf8]/50 text-[#38bdf8]'
+                  : 'bg-[#1e222b] border-[#3b4252] text-[#9ca3af]'
               }`}
             >
-              {linkSource === 'simulated' ? 'GUIDED TOUR' : 'INTERACTIVE MODE'}
+              {inlineAssemblyActive ? 'INLINE ASM ACTIVE' : 'ASM STANDBY'}
+            </span>
+            <span
+              className={`px-2.5 py-1 rounded border font-semibold ${
+                backendConnected
+                  ? 'bg-[#22c55e]/15 border-[#22c55e]/50 text-[#4ade80]'
+                  : 'bg-[#ef4444]/15 border-[#ef4444]/50 text-[#f87171]'
+              }`}
+            >
+              {backendConnected ? 'C++ API ONLINE' : 'C++ API OFFLINE'}
             </span>
           </div>
         </div>

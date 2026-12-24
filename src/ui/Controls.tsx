@@ -57,6 +57,7 @@ const VARIANT_CLASSES: Record<ControlBtn['variant'], { idle: string; active: str
 
 export function Controls() {
   const controller = useIntersectionStore((s) => s.controller);
+  const backendConnected = useIntersectionStore((s) => s.backendConnected);
   const sendCommand = useIntersectionStore((s) => s.sendCommand);
 
   return (
@@ -69,7 +70,7 @@ export function Controls() {
           Signal Controls
         </h2>
         <span className="font-mono text-[11px] text-[#9ca3af]">
-          Click or press keys
+          {backendConnected ? 'C++ API Ready' : 'Waiting for API'}
         </span>
       </div>
 
@@ -89,8 +90,9 @@ export function Controls() {
             <button
               key={btn.cmd}
               type="button"
-              onClick={() => sendCommand(btn.cmd)}
-              className={`flex flex-col items-start justify-between p-2 rounded border text-left transition-all cursor-pointer active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b800] ${cls}`}
+              disabled={!backendConnected}
+              onClick={() => void sendCommand(btn.cmd)}
+              className={`flex flex-col items-start justify-between p-2 rounded border text-left transition-all cursor-pointer active:scale-[0.97] disabled:opacity-45 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b800] ${cls}`}
             >
               <kbd className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#0e1014]/80 border border-white/10 text-[#f5b800]">
                 {btn.keyLabel}

@@ -9,9 +9,9 @@
   --color-panel: #161920;
   --color-panel-elevated: #1e222b;
   --color-sign-yellow: #f5b800;
-  --color-signal-red: #ef4444;
+  --color-signal-red: #22c55e;
   --color-signal-amber: #f59e0b;
-  --color-signal-green: #22c55e;
+  --color-signal-green: #f5b800;
 }
 
 :root {

@@ -57,7 +57,6 @@ export class IntersectionScene {
 
   private carSpawnTimer = 0.5;
   private pedSpawnTimer = 1.2;
-  private oneSecondAcc = 0;
   private nightAlpha = 0;
   private emergPulseTime = 0;
   private lastPedTrigger = 0;
@@ -411,15 +410,7 @@ export class IntersectionScene {
 
   private update(dt: number): void {
     const store = useIntersectionStore.getState();
-
-    // Fixed 1-second accumulator for the state machine (no setInterval drift)
-    this.oneSecondAcc += dt;
-    while (this.oneSecondAcc >= 1) {
-      this.oneSecondAcc -= 1;
-      store.tickSecond();
-    }
-
-    const state = useIntersectionStore.getState().controller;
+    const state = store.controller;
     const reducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
