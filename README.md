@@ -2,7 +2,7 @@
 
 A two-way intersection traffic light controller built for our Computer Organization and Assembly Language (COAL) semester project in BS IT 3A. It combines a C++17 REST API backend with an x86-64 inline assembly core, a React and PixiJS web visualiser, and the original 8086 assembly reference implementation.
 
-![Live Intersection](docs/screenshots/intersection.jpg)
+![Live Intersection](docs/screenshots/intersection.png)
 
 ## Showcase
 
