@@ -98,6 +98,5 @@ We moved low-level register arithmetic into `backend/assembly_bridge.cpp` using 
 
 ## Authors and supervisor
 
-- Authors: Abira Batool, Syed Hassan Mubarak, Zain Abdullah
-- Supervisor: Ma'am Waseeqa Ghazanfer
+- Authors: Zain Abdullah, Abira Batool, Syed Hassan Mubarak
 - Course: COAL (Computer Organization and Assembly Language), BS IT 3A, Department of Computing and Artificial Intelligence
